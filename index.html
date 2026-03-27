@@ -3,405 +3,523 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>出場申込フォーム｜2026 中部ダンスフェスティバル in 名古屋（ソロダンス）</title>
+<title>2026 中部ダンスフェスティバル in 名古屋（アマチュアソロダンス）出場申込</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
-:root{
-  --gold:#c9a84c;--gold2:#e8c96a;
-  --bg:#f5f5f0;--card:#fff;
-  --text:#1a1a1a;--sub:#555;
-  --accent:#1a4a7a;--accent2:#2166a8;
-  --border:#ddd;
-  --ok:#2e7d32;--err:#c62828;
+:root {
+  --primary: #1a237e;
+  --primary-light: #3949ab;
+  --gold: #c9a227;
+  --gold-light: #f0d060;
+  --accent: #b71c1c;
+  --bg: #f4f6fb;
+  --card-bg: #fff;
+  --border: #dde3f0;
+  --text: #222;
+  --text-sub: #555;
+  --req: #c0392b;
+  --success: #2ecc71;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(26,35,126,0.10);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;font-size:15px;line-height:1.6}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-/* ===== HEADER ===== */
-header{background:linear-gradient(135deg,#0a2a4a 0%,#1a4a7a 45%,#2166a8 100%);color:#fff;padding:24px 20px 20px;position:relative;overflow:hidden}
-header::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04)}
-.header-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#ffd;font-size:11px;padding:2px 10px;border-radius:20px;margin-bottom:8px;letter-spacing:1px}
-header h1{font-size:clamp(15px,3.5vw,22px);font-weight:900;letter-spacing:.5px;line-height:1.3;margin-bottom:4px}
-header h2{font-size:clamp(12px,2.5vw,15px);font-weight:400;opacity:.9;margin-bottom:14px}
-.header-info{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
-.header-info span{display:flex;align-items:center;gap:5px;opacity:.9}
-.header-info i{color:var(--gold2)}
-.header-deadline{display:inline-block;margin-top:10px;background:rgba(255,215,0,0.18);border:1px solid rgba(255,215,0,0.4);color:#ffd;font-size:13px;font-weight:700;padding:4px 14px;border-radius:4px}
-
-/* ===== LAYOUT ===== */
-.container{max-width:820px;margin:0 auto;padding:20px 14px 60px}
-
-/* ===== STEP BAR ===== */
-.step-bar{display:flex;align-items:center;justify-content:center;gap:0;margin:20px 0 24px}
-.step{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;max-width:160px}
-.step-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;border:2px solid var(--border);background:#fff;color:#aaa;transition:.3s}
-.step-label{font-size:11px;color:#aaa;font-weight:600;transition:.3s}
-.step.active .step-circle{background:var(--accent);border-color:var(--accent);color:#fff}
-.step.active .step-label{color:var(--accent)}
-.step.done .step-circle{background:var(--ok);border-color:var(--ok);color:#fff}
-.step.done .step-label{color:var(--ok)}
-.step-line{flex:1;max-width:60px;height:2px;background:var(--border);margin-bottom:18px}
-
-/* ===== CARD ===== */
-.card{background:var(--card);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.07);padding:22px 20px;margin-bottom:16px}
-.card-title{font-size:15px;font-weight:900;color:var(--accent);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #ddeeff;display:flex;align-items:center;gap:8px}
-.card-title i{color:var(--gold)}
-
-/* ===== NOTICE ===== */
-.notice{background:#fffbf0;border:1px solid #e8d48a;border-radius:8px;padding:14px 16px;margin-bottom:16px;font-size:13px}
-.notice-title{font-weight:900;color:#7a5c00;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.notice p{color:#555;line-height:1.7}
-.notice strong{color:#333}
-
-/* ===== FORM ===== */
-.form-group{margin-bottom:13px}
-.form-group label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:4px}
-.req{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:5px;vertical-align:middle}
-.opt{display:inline-block;background:#888;color:#fff;font-size:10px;padding:1px 6px;border-radius:3px;margin-left:5px;vertical-align:middle}
-input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:6px;font-size:14px;font-family:inherit;transition:.2s;background:#fff}
-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,74,122,0.08)}
-input.invalid{border-color:var(--err)!important}
-.err-msg{display:none;color:var(--err);font-size:12px;margin-top:3px}
-.err-msg.show{display:block}
-
-/* ===== WIDTH CLASSES ===== */
-.w-reg{max-width:50%}
-.w-zip-input{max-width:33%}
-.w-mobile{max-width:33%}
-.w-email{max-width:40%}
-.w-addr{max-width:50%}
-
-/* ===== ZIP ===== */
-.zip-wrap{display:flex;align-items:center;gap:8px}
-.btn-zip{padding:8px 14px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px}
-.btn-zip:hover{background:var(--accent2)}
-.form-row{display:flex;gap:10px}
-.form-row .form-group{flex:1;margin-bottom:0}
-
-/* ===== EVENTS ===== */
-.section-heading{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:900;margin:14px 0 10px;letter-spacing:.5px}
-.dance-type-label{font-size:12px;font-weight:900;color:var(--sub);background:#f0f0ec;padding:3px 10px;border-radius:4px;margin-bottom:6px;display:inline-block}
-.dance-type-label.latin{background:#fdf0f8;color:#8b006a}
-.event-col-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.event-grid{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:6px}
-.event-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:.15s;background:#fafafa}
-.event-item:hover{border-color:var(--accent);background:#f0f6ff}
-.event-item.checked{border-color:var(--accent);background:#e8f0ff}
-.event-item input[type=checkbox]{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
-.event-no{font-size:13px;font-weight:900;color:var(--gold)}
-.event-name{font-size:13px;font-weight:900;color:var(--text);margin-top:1px}
-.event-sub{font-size:12px;color:var(--sub)}
-
-/* ===== FEE BOX ===== */
-.fee-box{background:linear-gradient(135deg,#0a2a4a,#1a4a7a);color:#fff;border-radius:8px;padding:14px 18px;margin-top:14px;display:flex;align-items:center;justify-content:space-between}
-.fee-label{font-size:13px;opacity:.85}
-.fee-amount{font-size:24px;font-weight:900;color:var(--gold2)}
-.fee-unit{font-size:13px;opacity:.8;margin-left:2px}
-
-/* ===== BUTTONS ===== */
-.btn-row{display:flex;gap:10px;justify-content:center;margin-top:20px}
-.btn-primary{padding:13px 40px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:900;cursor:pointer;letter-spacing:1px;transition:.2s;display:flex;align-items:center;gap:8px}
-.btn-primary:hover{opacity:.88;transform:translateY(-1px)}
-.btn-secondary{padding:13px 30px;background:#666;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
-.btn-secondary:hover{background:#444}
-
-/* ===== CONFIRM VIEW ===== */
-.confirm-table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px}
-.confirm-table th,.confirm-table td{padding:9px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
-.confirm-table th{width:38%;color:var(--sub);font-weight:700;background:#fafafa}
-.confirm-table td{color:var(--text)}
-.event-tag{display:inline-flex;align-items:center;gap:4px;background:#e8f0ff;border:1px solid #b0c8f0;color:var(--accent);font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;margin:2px}
-.tag-no{color:var(--gold);font-weight:900}
-.confirm-fee{font-size:18px;font-weight:900;color:var(--accent)}
-
-/* ===== COMPLETE VIEW ===== */
-.complete-icon{text-align:center;font-size:52px;color:var(--ok);margin:20px 0 10px}
-.complete-title{text-align:center;font-size:20px;font-weight:900;color:var(--ok);margin-bottom:6px}
-.complete-sub{text-align:center;color:var(--sub);font-size:14px;margin-bottom:20px}
-.bank-box{background:#f8f8f5;border:1px solid #ddd;border-radius:8px;padding:16px 18px;font-size:14px;line-height:2}
-.bank-box strong{color:var(--accent)}
-
-/* ===== CAUTION ===== */
-.caution-list{list-style:none;padding:0}
-.caution-list li{padding:5px 0 5px 20px;position:relative;font-size:13px;color:var(--sub);border-bottom:1px dashed #eee}
-.caution-list li::before{content:'・';position:absolute;left:4px;color:var(--accent)}
-
-/* ===== HIDDEN ===== */
-#confirmView,#completeView{display:none}
-
-/* ===== RESPONSIVE ===== */
-@media(max-width:640px){
-  .event-col-wrap{grid-template-columns:1fr}
+/* ── ヘッダー ── */
+header {
+  background: linear-gradient(135deg, #0d1460 0%, #1a237e 50%, #283593 100%);
+  color: #fff; padding: 28px 20px 22px; text-align: center;
 }
-@media(max-width:520px){
-  .card{padding:16px 13px}
-  .header-info{flex-direction:column;gap:5px}
-  .w-reg,.w-zip-input,.w-mobile,.w-email,.w-addr{max-width:100%!important}
-  .btn-row{flex-direction:column}
-  .form-row{flex-direction:column;gap:0}
-  .zip-wrap{flex-direction:column;align-items:flex-start}
-  .card [style*="display:flex"][style*="flex-wrap:wrap"] > .form-group{width:100%!important}
+.header-badge {
+  display: inline-block; background: var(--gold); color: #1a237e;
+  font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 20px; margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+header h1 { font-size: clamp(18px,4vw,26px); font-weight: 900; margin-bottom: 4px; line-height: 1.3; }
+header h2 { font-size: clamp(13px,3vw,17px); font-weight: 600; opacity: 0.88; margin-bottom: 14px; }
+.header-solo-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(201,162,39,0.2); border: 1.5px solid var(--gold);
+  color: var(--gold-light); font-size: 12px; font-weight: 700;
+  padding: 4px 14px; border-radius: 20px; margin-bottom: 14px;
+}
+.header-info {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px;
+  font-size: 13px; opacity: 0.92;
+}
+.header-info span { display: flex; align-items: center; gap: 5px; }
+.header-deadline {
+  margin-top: 12px;
+  background: rgba(201,162,39,0.18); border: 1.5px solid var(--gold);
+  color: var(--gold-light); font-size: 13px; font-weight: 700;
+  padding: 6px 18px; border-radius: 8px; display: inline-block;
+}
+
+/* ── コンテナ ── */
+.container { max-width: 720px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ── ステップバー ── */
+.step-bar { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 28px; }
+.step { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #aaa; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; background: #fff; }
+.step.active { color: var(--primary); }
+.step.active .step-num { border-color: var(--primary); background: var(--primary); color: #fff; }
+.step.done { color: var(--success); }
+.step.done .step-num { border-color: var(--success); background: var(--success); color: #fff; }
+.step-line { width: 40px; height: 2px; background: #ddd; margin: 0 4px; }
+
+/* ── カード ── */
+.card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 20px; margin-bottom: 18px; border: 1px solid var(--border); }
+.card-title { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+.card-title i { color: var(--gold); }
+
+/* ── フォームグループ ── */
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; }
+.form-group input, .form-group select {
+  width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 9px 12px; font-size: 14px; background: #fafbff;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); background: #fff; }
+.req { color: var(--req); font-size: 10px; font-weight: 800; margin-left: 5px; background: #fff0f0; padding: 1px 5px; border-radius: 4px; }
+.form-hint { font-size: 11px; color: #888; margin-top: 3px; }
+
+/* ── 連絡先住所 ── */
+.form-row { display: flex; gap: 10px; }
+.form-row .form-group { flex: 1; }
+.zip-wrap { display: flex; align-items: flex-end; gap: 8px; }
+.zip-wrap input { flex: 1; }
+.btn-zip {
+  background: var(--primary); color: #fff; border: none; border-radius: 8px;
+  padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  display: flex; align-items: center; gap: 4px;
+}
+.btn-zip:disabled { opacity: 0.5; cursor: not-allowed; }
+.w-zip-input { max-width: 33%; }
+.w-mobile    { max-width: 33%; }
+.w-email     { max-width: 60%; }
+.w-reg       { max-width: 50%; }
+.w-addr      { max-width: 50%; }
+
+/* ── 申込方法ノーティス ── */
+.notice {
+  background: linear-gradient(90deg, #e8eaf6, #f3f4fc);
+  border-left: 4px solid var(--primary); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 18px; font-size: 13px;
+}
+.notice strong { color: var(--primary); display: block; margin-bottom: 6px; font-size: 14px; }
+.notice p { margin: 3px 0; line-height: 1.6; }
+
+/* ── 注意事項 ── */
+.caution-card {
+  background: linear-gradient(90deg, #fff8e1, #fffde7);
+  border: 1.5px solid #f9a825; border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 18px; font-size: 13px;
+}
+.caution-card .caution-title { font-weight: 800; color: #e65100; margin-bottom: 8px; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.caution-card ul { padding-left: 18px; }
+.caution-card ul li { margin: 4px 0; line-height: 1.6; }
+.caution-card .caution-important { color: #c0392b; font-weight: 700; }
+
+/* ── ソロダンス選手情報 ── */
+.solo-player-card {
+  background: linear-gradient(135deg, #e8eaf6 0%, #f3f4fc 100%);
+  border-radius: 10px; padding: 16px 14px; margin-bottom: 6px;
+}
+.solo-player-title {
+  font-size: 13px; font-weight: 800; color: var(--primary);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+}
+
+/* ── 競技区分 ── */
+.section-label {
+  font-size: 13px; font-weight: 800; color: #fff;
+  padding: 7px 14px; border-radius: 8px; margin: 14px 0 8px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.section-label i { color: rgba(255,255,255,0.85); }
+.section-label span { color: rgba(255,255,255,0.82); font-size: 11px; font-weight: 500; }
+.sl-br { background: linear-gradient(90deg, #1a237e, #3949ab); }
+
+.event-col-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.event-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 6px; }
+.col-head { font-size: 12px; font-weight: 700; padding: 5px 10px; margin-bottom: 6px; border-radius: 6px; }
+.col-br { background: linear-gradient(90deg, #c5cae9, #dde1f7); color: #1a237e; }
+.col-la { background: linear-gradient(90deg, #ffcdd2, #fde8ea); color: #b71c1c; }
+
+.event-item {
+  border: 2px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+  background: #fafbff; transition: all 0.18s;
+  user-select: none;
+}
+.event-item:hover { border-color: var(--primary-light); background: #eef0fa; }
+.event-item.checked { border-color: var(--primary); background: linear-gradient(90deg, #e8eaf6, #eef0fb); box-shadow: 0 2px 8px rgba(26,35,126,0.13); }
+.event-item input[type=checkbox] { margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+.event-no { font-size: 15px; font-weight: 900; color: var(--gold); }
+.event-name { font-size: 13px; font-weight: 700; color: var(--text); margin: 1px 0; }
+.event-sub { font-size: 12px; color: var(--text-sub); }
+.event-price { font-size: 11px; color: #2e7d32; font-weight: 700; margin-top: 3px; }
+
+.total-box {
+  background: linear-gradient(90deg, #1a237e, #3949ab);
+  color: #fff; border-radius: 10px; padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 14px;
+}
+.total-box .total-label { font-size: 13px; font-weight: 700; opacity: 0.9; }
+.total-box .total-amount { font-size: 24px; font-weight: 900; color: var(--gold-light); }
+
+/* ── 振込情報 ── */
+.transfer-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.transfer-row .form-group { flex: 1 1 0; min-width: 140px; }
+
+/* ── 競技重複チェック警告 ── */
+.conflict-alert {
+  display: none; background: #ffebee; border: 2px solid #f44336;
+  color: #c62828; border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; font-weight: 700; margin-top: 8px;
+  align-items: center; gap: 6px;
+}
+.conflict-alert.show { display: flex; }
+
+/* ── ボタン ── */
+.btn-row { display: flex; justify-content: center; gap: 14px; margin-top: 20px; }
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  color: #fff; border: none; border-radius: 10px;
+  padding: 14px 36px; font-size: 16px; font-weight: 800;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(26,35,126,0.25); transition: opacity 0.2s;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-back {
+  background: #fff; color: var(--primary); border: 2px solid var(--primary);
+  border-radius: 10px; padding: 13px 28px; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: background 0.2s;
+}
+.btn-back:hover { background: #eef0fb; }
+
+/* ── 確認画面 ── */
+.confirm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.confirm-table th { background: var(--bg); color: var(--text-sub); font-weight: 700; text-align: left; padding: 9px 12px; width: 38%; border-bottom: 1px solid var(--border); }
+.confirm-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); word-break: break-all; }
+.event-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.event-tag { background: linear-gradient(90deg, #1a237e, #3949ab); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+.tag-no { color: var(--gold-light); }
+.confirm-total { background: linear-gradient(90deg, #1a237e, #3949ab); color: #fff; border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; margin: 14px 0; }
+.confirm-total .lbl { font-size: 13px; opacity: 0.9; }
+.confirm-total .amt { font-size: 22px; font-weight: 900; color: var(--gold-light); }
+
+/* ── 完了画面 ── */
+.complete-box { text-align: center; padding: 30px 0 10px; }
+.complete-icon { font-size: 60px; color: var(--success); margin-bottom: 14px; }
+.complete-box h2 { font-size: 22px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+.complete-box p { font-size: 14px; color: var(--text-sub); margin-bottom: 18px; line-height: 1.7; }
+.complete-notice { background: var(--bg); border-radius: 10px; padding: 16px; text-align: left; font-size: 13px; line-height: 1.8; }
+.complete-notice strong { color: var(--primary); }
+
+/* ── レスポンシブ ── */
+@media (max-width: 640px) {
+  .event-col-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .card { padding: 16px 13px; }
+  .header-info { flex-direction: column; gap: 5px; }
+  .w-reg, .w-zip-input, .w-mobile, .w-email, .w-addr { max-width: 100% !important; }
+  .btn-row { flex-direction: column; }
+  .form-row { flex-direction: column; gap: 0; }
+  .zip-wrap { flex-direction: column; align-items: flex-start; }
+  .transfer-row .form-group { width: 100% !important; }
 }
 </style>
 </head>
 <body>
 
-<!-- ===== HEADER ===== -->
 <header>
-  <div class="header-badge"><i class="fas fa-award"></i> JDC公認 No.202612</div>
-  <h1>2026 中部ダンスフェスティバル in 名古屋（ソロダンス）</h1>
-  <h2>アマチュア ソロダンス 出場申込フォーム</h2>
+  <div class="header-badge">JDC公認 公認No.202612</div>
+  <h1>2026 中部ダンスフェスティバル in 名古屋</h1>
+  <h2>アマチュア ソロダンス</h2>
+  <div class="header-solo-badge"><i class="fas fa-user"></i> ソロダンス専用申込フォーム</div>
   <div class="header-info">
-    <span><i class="fas fa-calendar-alt"></i> 令和8年5月17日（日）14:00〜19:00</span>
+    <span><i class="fas fa-calendar-alt"></i> 令和8年5月17日（日）14時00分〜19時00分（予定）</span>
     <span><i class="fas fa-map-marker-alt"></i> 岡谷鋼機名古屋公会堂 4Fホール</span>
-    <span><i class="fas fa-clock"></i> 申込締切：令和8年4月17日（金）必着</span>
   </div>
-  <div class="header-deadline"><i class="fas fa-exclamation-triangle"></i> 出場申込締切：令和8年4月17日（金）必着</div>
+  <div class="header-deadline"><i class="fas fa-exclamation-circle"></i> 申込締切：令和8年4月17日（金）必着</div>
 </header>
 
 <div class="container">
 
-  <!-- STEP BAR -->
-  <div class="step-bar">
-    <div class="step active" id="step1">
-      <div class="step-circle">1</div>
-      <div class="step-label">入力</div>
-    </div>
+  <!-- ステップバー -->
+  <div class="step-bar" id="stepBar">
+    <div class="step active" id="step1"><div class="step-num">1</div> 入力</div>
     <div class="step-line"></div>
-    <div class="step" id="step2">
-      <div class="step-circle">2</div>
-      <div class="step-label">確認</div>
-    </div>
+    <div class="step" id="step2"><div class="step-num">2</div> 確認</div>
     <div class="step-line"></div>
-    <div class="step" id="step3">
-      <div class="step-circle">3</div>
-      <div class="step-label">完了</div>
-    </div>
+    <div class="step" id="step3"><div class="step-num">3</div> 完了</div>
   </div>
 
-  <!-- ======================== FORM VIEW ======================== -->
+  <!-- ── 入力画面 ── -->
   <div id="formView">
 
     <!-- 申込方法ノーティス -->
     <div class="notice">
-      <div class="notice-title"><i class="fas fa-info-circle"></i> 申込方法・振込口座</div>
-      <p>
-        出場料を郵便振替にてお振込後、このフォームよりお申し込みください。<br>
-        <strong>郵便振替口座：JDC中部総局競技部　口座番号：00830-5-88490</strong><br>
-        ゆうちょ銀行以外：〇八九店（ゼロハチキュウ店）当座 0088490<br>
-        ※通信欄に大会日・大会名を必ず明記。現金不可。<br>
-        <strong>出場料：1区分 1,500円（お試し価格）</strong>
-      </p>
+      <strong><i class="fas fa-info-circle"></i> 申込方法について</strong>
+      <p>出場料を郵便振込後、このフォームに必要事項を入力してご送信ください。</p>
+      <p><b>振込口座：</b>郵便振替 JDC中部総局競技部　口座番号：<b>00830-5-88490</b></p>
+      <p>（郵便局以外）ゆうちょ銀行 〇八九店（当座）0088490</p>
+      <p>通信欄に「大会日・大会名」を必ず明記してください。</p>
     </div>
 
-    <!-- 選手情報カード（1名） -->
+    <!-- 注意事項 -->
+    <div class="caution-card">
+      <div class="caution-title"><i class="fas fa-exclamation-triangle"></i> ソロダンス 注意事項</div>
+      <ul>
+        <li class="caution-important">ボールルームとラテンアメリカンの重複出場は不可です。（どちらか一方のみ選択可能）</li>
+        <li>他のカップル競技との重複出場は可能です。</li>
+        <li>参加資格：男女ともに一人での参加</li>
+        <li>服装：ボールルーム＝正装または平服、ラテンアメリカン＝自由</li>
+        <li>出場料：1区分 1,500円（お試し価格）</li>
+        <li>納入された出場料は原則として返金できません。</li>
+      </ul>
+    </div>
+
+    <!-- 選手情報（ソロ） -->
     <div class="card">
       <div class="card-title"><i class="fas fa-user"></i> 選手情報</div>
-      <div class="form-group">
-        <label>登録番号<span class="req">必須</span></label>
-        <input type="text" id="regNo" class="w-reg" placeholder="半角数字6桁" maxlength="6" inputmode="numeric">
-        <div class="err-msg" id="regNo-err">半角数字6桁で入力してください</div>
-      </div>
-      <div class="form-group">
-        <label>氏名（漢字）<span class="req">必須</span></label>
-        <input type="text" id="nameKanji" placeholder="例：田中　太郎">
-        <div class="err-msg" id="nameKanji-err">氏名（漢字）を入力してください</div>
-      </div>
-      <div class="form-group">
-        <label>氏名（ふりがな）<span class="req">必須</span></label>
-        <input type="text" id="nameKana" placeholder="例：たなか　たろう">
-        <div class="err-msg" id="nameKana-err">ふりがなを入力してください</div>
-      </div>
-      <div class="form-group">
-        <label>所属教室名<span class="opt">任意</span></label>
-        <input type="text" id="dojoName" placeholder="例：〇〇ダンス教室">
+      <div class="solo-player-card">
+        <div class="solo-player-title"><i class="fas fa-id-card"></i> 出場選手</div>
+        <div class="form-group">
+          <label>氏名（漢字）<span class="req">必須</span></label>
+          <input type="text" id="nameKanji" placeholder="例：中部 花子" style="max-width:50%">
+        </div>
+        <div class="form-group">
+          <label>氏名（ふりがな）<span class="req">必須</span></label>
+          <input type="text" id="nameKana" placeholder="例：ちゅうぶ はなこ" style="max-width:50%">
+        </div>
+        <div class="form-group">
+          <label>所属教室名</label>
+          <input type="text" id="dojo" placeholder="例：中部ダンス教室" style="max-width:50%">
+        </div>
+        <div class="form-group">
+          <label>性別<span class="req">必須</span></label>
+          <select id="gender" style="max-width:50%">
+            <option value="">選択してください</option>
+            <option value="男性">男性</option>
+            <option value="女性">女性</option>
+          </select>
+        </div>
       </div>
     </div>
 
-    <!-- 連絡先カード -->
+    <!-- 連絡先 -->
     <div class="card">
-      <div class="card-title"><i class="fas fa-address-book"></i> 連絡先</div>
+      <div class="card-title"><i class="fas fa-address-card"></i> 連絡先</div>
       <div class="form-group">
         <label>連絡先氏名<span class="req">必須</span></label>
-        <input type="text" id="contactName" placeholder="例：田中　太郎">
-        <div class="err-msg" id="contactName-err">連絡先氏名を入力してください</div>
+        <input type="text" id="contactName" placeholder="例：中部 花子" style="max-width:50%">
       </div>
       <div class="form-group">
         <label>郵便番号<span class="req">必須</span></label>
         <div class="zip-wrap">
-          <input type="text" id="zip" class="w-zip-input" placeholder="例：4640858" maxlength="8" inputmode="numeric">
-          <button type="button" class="btn-zip" onclick="searchZip()"><i class="fas fa-search"></i> 検索</button>
+          <input type="text" id="zip" class="w-zip-input" placeholder="例：4640000" maxlength="8" inputmode="numeric">
+          <button class="btn-zip" onclick="searchZip()"><i class="fas fa-search"></i> 検索</button>
         </div>
-        <div class="err-msg" id="zip-err">郵便番号を入力してください</div>
       </div>
-      <div class="form-group">
-        <label>都道府県・市区町村<span class="req">必須</span></label>
-        <div class="form-row">
-          <div class="form-group">
-            <input type="text" id="pref" placeholder="都道府県">
-            <div class="err-msg" id="pref-err">都道府県を入力してください</div>
-          </div>
-          <div class="form-group">
-            <input type="text" id="city" placeholder="市区町村">
-            <div class="err-msg" id="city-err">市区町村を入力してください</div>
-          </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>都道府県<span class="req">必須</span></label>
+          <input type="text" id="pref" placeholder="例：愛知県">
+        </div>
+        <div class="form-group">
+          <label>市区町村<span class="req">必須</span></label>
+          <input type="text" id="city" placeholder="例：名古屋市千種区">
         </div>
       </div>
       <div class="form-group">
-        <label>番地・マンション名<span class="req">必須</span></label>
-        <input type="text" id="addr" class="w-addr" placeholder="例：鶴舞1-1-3 〇〇マンション201">
-        <div class="err-msg" id="addr-err">番地を入力してください</div>
+        <label>番地・マンション名</label>
+        <input type="text" id="addr" class="w-addr" placeholder="例：千種1-30-2 古井ノ坂ビル201">
       </div>
       <div class="form-group">
         <label>携帯番号<span class="req">必須</span></label>
-        <input type="tel" id="mobile" class="w-mobile" placeholder="例：09012345678">
-        <div class="err-msg" id="mobile-err">携帯番号を入力してください</div>
+        <input type="tel" id="mobile" class="w-mobile" placeholder="例：09012345678" inputmode="numeric">
       </div>
       <div class="form-group">
         <label>メールアドレス<span class="req">必須</span></label>
-        <input type="email" id="email" class="w-email" placeholder="例：taro@example.com">
-        <div class="err-msg" id="email-err">メールアドレスを入力してください</div>
+        <input type="email" id="email" class="w-email" placeholder="例：hanako@example.com" inputmode="email">
       </div>
     </div>
 
-    <!-- 出場競技区分カード -->
+    <!-- 出場競技区分 -->
     <div class="card">
-      <div class="card-title"><i class="fas fa-trophy"></i> 出場競技区分（複数選択可）</div>
+      <div class="card-title"><i class="fas fa-music"></i> 出場競技区分</div>
 
-      <div class="section-heading"><i class="fas fa-music"></i> アマチュア ソロダンス</div>
-      <p style="font-size:12px;color:#777;margin-bottom:10px">
-        男女ともに一人での参加。服装：ボールルームは正装または平服、ラテンは自由。<br>
-        ※ソロダンスに限りボールルーム・ラテンセクションへの重複出場は不可（他カップル競技との重複は可）。
-      </p>
+      <!-- 重複警告 -->
+      <div class="conflict-alert" id="conflictAlert">
+        <i class="fas fa-ban"></i> ボールルームとラテンアメリカンの重複出場はできません。どちらか一方のみ選択してください。
+      </div>
+
+      <div class="section-label sl-br">
+        <i class="fas fa-star"></i> アマチュア ソロダンス
+        <span>（ボールルームとラテンの重複出場不可）</span>
+      </div>
 
       <div class="event-col-wrap">
         <div>
-          <div class="dance-type-label"><i class="fas fa-circle"></i> ボールルーム</div>
-          <div id="brEvents" class="event-grid"></div>
+          <div class="col-head col-br">ボールルーム</div>
+          <div id="soloBREvents" class="event-grid"></div>
         </div>
         <div>
-          <div class="dance-type-label latin"><i class="fas fa-circle"></i> ラテンアメリカン</div>
-          <div id="laEvents" class="event-grid"></div>
+          <div class="col-head col-la">ラテンアメリカン</div>
+          <div id="soloLAEvents" class="event-grid"></div>
         </div>
       </div>
 
-      <!-- 合計 -->
-      <div class="fee-box">
-        <div class="fee-label"><i class="fas fa-yen-sign"></i> 合計出場料</div>
-        <div><span class="fee-amount" id="totalFee">0</span><span class="fee-unit">円</span></div>
+      <div class="total-box">
+        <span class="total-label"><i class="fas fa-yen-sign"></i> 合計出場料</span>
+        <span class="total-amount" id="totalAmt">¥0</span>
       </div>
-      <div class="err-msg" id="events-err" style="margin-top:6px">出場区分を1つ以上選択してください</div>
     </div>
 
-    <!-- 振込情報カード -->
+    <!-- 振込情報 -->
     <div class="card">
       <div class="card-title"><i class="fas fa-university"></i> 振込情報</div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start">
-        <div class="form-group" style="flex:0 0 auto;width:50%">
-          <label>振込日<span class="req">必須</span></label>
+      <div class="transfer-row">
+        <div class="form-group">
+          <label><i class="fas fa-calendar-check"></i> 振込日<span class="req">必須</span></label>
           <input type="date" id="transferDate" style="width:100%">
-          <div class="err-msg" id="transferDate-err">振込日を入力してください</div>
         </div>
-        <div class="form-group" style="flex:0 0 auto;width:50%">
-          <label>振込人名<span class="req">必須</span></label>
-          <input type="text" id="transferName" placeholder="例：タナカ タロウ" style="width:100%">
-          <div class="err-msg" id="transferName-err">振込人名を入力してください</div>
+        <div class="form-group">
+          <label><i class="fas fa-user-edit"></i> 振込人名<span class="req">必須</span></label>
+          <input type="text" id="transferName" placeholder="例：チュウブ ハナコ" style="width:100%">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-coins"></i> 振込金額<span class="req">必須</span></label>
+          <input type="number" id="transferAmount" min="0" inputmode="numeric" placeholder="例：1500" style="width:100%">
+          <div class="form-hint">※ カンマ（,）なしで入力してください</div>
         </div>
       </div>
     </div>
 
-    <!-- 注意事項カード -->
-    <div class="card">
-      <div class="card-title"><i class="fas fa-exclamation-circle"></i> 注意事項</div>
-      <ul class="caution-list">
-        <li>ソロダンスに限りボールルーム・ラテンセクションへの重複出場は不可とします。（他のカップル競技との重複出場は可）</li>
-        <li>出場料：1区分 1,500円（お試し価格）。納入された出場料は、原則として返金できません。</li>
-        <li>期限を過ぎて申込をされた方は、遅延事務手数料（2,000円）を徴収させていただく場合があります。</li>
-        <li>返信用はがき（宛名明記・裏面白紙）を郵送でも別途お送りください。</li>
-        <li>入場料：前売券3,000円／当日券4,000円（出場者は入場券不要・学生無料）。</li>
-        <li>問い合わせ先：JDC中部総局事務局（月・火・水 10:00〜16:00）TEL:052-745-2345</li>
-      </ul>
+    <!-- 確認ボタン -->
+    <div class="btn-row">
+      <button class="btn-primary" onclick="goConfirm()">
+        <i class="fas fa-arrow-right"></i> 確認画面へ
+      </button>
     </div>
 
-    <div class="btn-row">
-      <button class="btn-primary" onclick="goConfirm()"><i class="fas fa-arrow-right"></i> 確認画面へ</button>
-    </div>
   </div><!-- /formView -->
 
-  <!-- ======================== CONFIRM VIEW ======================== -->
-  <div id="confirmView">
+  <!-- ── 確認画面 ── -->
+  <div id="confirmView" style="display:none">
     <div class="card">
       <div class="card-title"><i class="fas fa-clipboard-check"></i> 申込内容の確認</div>
       <table class="confirm-table" id="confirmTable"></table>
     </div>
     <div class="card">
-      <div class="card-title"><i class="fas fa-trophy"></i> 出場区分</div>
-      <div id="confirmEvents" style="margin-bottom:10px"></div>
-      <div style="font-size:14px;color:var(--sub)">合計出場料：<span class="confirm-fee" id="confirmFee"></span></div>
-    </div>
-    <div class="btn-row">
-      <button class="btn-secondary" onclick="goBack()"><i class="fas fa-arrow-left"></i> 戻る</button>
-      <button class="btn-primary" id="submitBtn" onclick="submitForm()"><i class="fas fa-paper-plane"></i> 申し込む</button>
-    </div>
-  </div>
-
-  <!-- ======================== COMPLETE VIEW ======================== -->
-  <div id="completeView">
-    <div class="card">
-      <div class="complete-icon"><i class="fas fa-check-circle"></i></div>
-      <div class="complete-title">申込が完了しました</div>
-      <div class="complete-sub">主催者および申込者のメールアドレスに確認メールをお送りしました。</div>
-      <div class="bank-box">
-        <strong>【振込先】</strong><br>
-        郵便振替口座：JDC中部総局競技部　口座番号：<strong>00830-5-88490</strong><br>
-        ゆうちょ銀行以外：〇八九店（ゼロハチキュウ店）当座 <strong>0088490</strong><br><br>
-        <strong>【申込締切】</strong>令和8年4月17日（金）必着<br>
-        申込書・振込の写し・返信用はがき（宛名明記・裏面白紙）を郵送ください。<br>
-        <strong>送付先：</strong>JDC中部総局事務局　〒464-0858 名古屋市千種区千種1-30-2 古井ノ坂ビル201
+      <div class="card-title"><i class="fas fa-music"></i> 出場区分</div>
+      <div class="event-tags" id="confirmTags"></div>
+      <div class="confirm-total">
+        <span class="lbl">合計出場料</span>
+        <span class="amt" id="confirmTotal"></span>
       </div>
     </div>
-  </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goBack()"><i class="fas fa-arrow-left"></i> 戻る</button>
+      <button class="btn-primary" id="submitBtn" onclick="submitForm()">
+        <i class="fas fa-paper-plane"></i> 申し込む
+      </button>
+    </div>
+  </div><!-- /confirmView -->
+
+  <!-- ── 完了画面 ── -->
+  <div id="completeView" style="display:none">
+    <div class="card">
+      <div class="complete-box">
+        <div class="complete-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>申込を受け付けました！</h2>
+        <p>ご入力のメールアドレスに確認メールをお送りしました。<br>届かない場合は迷惑メールフォルダをご確認ください。</p>
+      </div>
+      <div class="complete-notice">
+        <strong>振込先（未振込の方）</strong><br>
+        郵便振替：JDC中部総局 競技部　口座番号：<b>00830-5-88490</b><br>
+        ゆうちょ銀行：〇八九店（ゼロハチキュウ店）当座 0088490<br><br>
+        <strong>申込締切：令和8年4月17日（金）必着</strong><br><br>
+        <strong>問い合わせ先：</strong>JDC中部総局事務局<br>
+        TEL：052-745-2345（月・火・水 10:00〜16:00）<br>
+        <a href="http://jdc-chubu.org/" target="_blank">http://jdc-chubu.org/</a>
+      </div>
+    </div>
+  </div><!-- /completeView -->
 
 </div><!-- /container -->
 
 <script>
-// ===== EmailJS =====
+// ── EmailJS初期化 ──
 emailjs.init("3A228NVyE5NVMxev8");
 
-// ===== 競技データ =====
-const FEE = 1500;
+// ── 競技データ ──
+const FEE_SOLO = 1500;
 
-const brData = [
-  { no:29, name:'アマチュア ソロダンス', detail:'区分29　W 単科', fee:FEE },
-  { no:31, name:'アマチュア ソロダンス', detail:'区分31　T 単科', fee:FEE },
+const soloBRData = [
+  { no: 29, name: 'アマチュア ソロダンス', detail: 'W 単科', fee: FEE_SOLO },
+  { no: 31, name: 'アマチュア ソロダンス', detail: 'T 単科', fee: FEE_SOLO },
 ];
-const laData = [
-  { no:30, name:'アマチュア ソロダンス', detail:'区分30　R 単科', fee:FEE },
-  { no:32, name:'アマチュア ソロダンス', detail:'区分32　C 単科', fee:FEE },
+const soloLAData = [
+  { no: 30, name: 'アマチュア ソロダンス', detail: 'R 単科', fee: FEE_SOLO },
+  { no: 32, name: 'アマチュア ソロダンス', detail: 'C 単科', fee: FEE_SOLO },
 ];
-const allEvents = [...brData, ...laData];
 
-// ===== buildEventItem =====
+const allEvents = [...soloBRData, ...soloLAData];
+
+// ── 重複送信防止 ──
+let isSending = false;
+
+// ── 選択中カテゴリー追跡 ──
+let hasBR = false;
+let hasLA = false;
+
+// ── イベントアイテム生成 ──
 function buildEventItem(ev) {
   const div = document.createElement('div');
   div.className = 'event-item';
+  div.dataset.no = ev.no;
+  div.dataset.cat = ev.no % 2 === 1 ? 'BR' : 'LA'; // 奇数=BR 偶数=LA
   div.innerHTML = `
-    <input type="checkbox" id="ev_${ev.no}" data-fee="${ev.fee}">
+    <input type="checkbox" id="ev${ev.no}" value="${ev.no}">
     <div style="flex:1">
       <div><span class="event-no">【No.${String(ev.no).padStart(2,'0')}】</span></div>
       <div class="event-name">${ev.name}</div>
       <div class="event-sub">${ev.detail}</div>
+      <div class="event-price"><i class="fas fa-yen-sign"></i> ¥${ev.fee.toLocaleString()}</div>
     </div>`;
   div.addEventListener('click', e => {
     const cb = div.querySelector('input[type=checkbox]');
+    const cat = div.dataset.cat;
+
+    // 重複チェック：BRとLAは同時選択不可
+    if (!cb.checked) {
+      // チェックしようとしている
+      const opposite = cat === 'BR' ? 'LA' : 'BR';
+      const oppositeChecked = document.querySelectorAll(`.event-item[data-cat="${opposite}"] input:checked`).length > 0;
+      if (oppositeChecked) {
+        document.getElementById('conflictAlert').classList.add('show');
+        return; // チェック不可
+      }
+    }
+
     if (e.target !== cb) cb.checked = !cb.checked;
     div.classList.toggle('checked', cb.checked);
+    document.getElementById('conflictAlert').classList.remove('show');
     calcFee();
   });
   return div;
 }
 
+// ── 競技描画 ──
 function buildEvents() {
   const render = (id, evs) => {
     const c = document.getElementById(id);
@@ -409,32 +527,27 @@ function buildEvents() {
     c.innerHTML = '';
     evs.forEach(ev => c.appendChild(buildEventItem(ev)));
   };
-  render('brEvents', brData);
-  render('laEvents', laData);
+  render('soloBREvents', soloBRData);
+  render('soloLAEvents', soloLAData);
 }
 
+// ── 料金計算 ──
 function calcFee() {
-  let total = 0;
-  allEvents.forEach(ev => {
-    const cb = document.getElementById('ev_' + ev.no);
-    if (cb && cb.checked) total += ev.fee;
-  });
-  document.getElementById('totalFee').textContent = total.toLocaleString();
+  const total = getSelectedEvents().reduce((s, e) => s + e.fee, 0);
+  document.getElementById('totalAmt').textContent = '¥' + total.toLocaleString();
 }
 
-buildEvents();
+function getSelectedEvents() {
+  return allEvents.filter(e => {
+    const cb = document.getElementById('ev' + e.no);
+    return cb && cb.checked;
+  });
+}
 
-// ===== 登録番号 変換 =====
-document.getElementById('regNo').addEventListener('input', function() {
-  this.value = this.value
-    .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-    .replace(/\D/g, '').slice(0, 6);
-});
-
-// ===== zipcloud =====
+// ── 郵便番号検索（zipcloud JSONP） ──
 function searchZip() {
   const raw = document.getElementById('zip').value
-    .replace(/-/g, '')
+    .replace(/-/g,'')
     .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
   if (raw.length !== 7) { alert('郵便番号を7桁で入力してください'); return; }
   const btn = document.querySelector('.btn-zip');
@@ -466,125 +579,125 @@ function searchZip() {
   document.head.appendChild(script);
 }
 
-// ===== helpers =====
-const gv = id => document.getElementById(id).value.trim();
-function v(id, ok) {
-  const el = document.getElementById(id);
-  const err = document.getElementById(id + '-err');
-  if (el) el.classList.toggle('invalid', !ok);
-  if (err) err.classList.toggle('show', !ok);
-  return ok;
-}
+// ── ヘルパー ──
+const gv = id => document.getElementById(id)?.value.trim() || '';
 
-// ===== validation =====
-function validate() {
-  let ok = true;
-  ok = v('regNo',       /^\d{6}$/.test(gv('regNo')))       && ok;
-  ok = v('nameKanji',   gv('nameKanji') !== '')             && ok;
-  ok = v('nameKana',    gv('nameKana') !== '')              && ok;
-  ok = v('contactName', gv('contactName') !== '')           && ok;
-  ok = v('zip',         gv('zip') !== '')                   && ok;
-  ok = v('pref',        gv('pref') !== '')                  && ok;
-  ok = v('city',        gv('city') !== '')                  && ok;
-  ok = v('addr',        gv('addr') !== '')                  && ok;
-  ok = v('mobile',      gv('mobile') !== '')                && ok;
-  ok = v('email',       /\S+@\S+\.\S+/.test(gv('email')))  && ok;
-  // events
-  const sel = allEvents.filter(e => { const cb = document.getElementById('ev_'+e.no); return cb && cb.checked; });
-  const evOk = sel.length > 0;
-  document.getElementById('events-err').classList.toggle('show', !evOk);
-  ok = evOk && ok;
-  // 振込
-  ok = v('transferDate', gv('transferDate') !== '')         && ok;
-  ok = v('transferName', gv('transferName') !== '')         && ok;
-  return ok;
-}
-
-// ===== confirm =====
+// ── 確認画面へ ──
 function goConfirm() {
-  if (!validate()) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  // バリデーション
+  if (!gv('nameKanji')) { alert('氏名（漢字）を入力してください。'); return; }
+  if (!gv('nameKana'))  { alert('氏名（ふりがな）を入力してください。'); return; }
+  if (!gv('gender'))    { alert('性別を選択してください。'); return; }
+  if (!gv('contactName')) { alert('連絡先氏名を入力してください。'); return; }
+  if (!gv('zip'))  { alert('郵便番号を入力してください。'); return; }
+  if (!gv('pref')) { alert('都道府県を入力してください。'); return; }
+  if (!gv('city')) { alert('市区町村を入力してください。'); return; }
+  if (!gv('mobile')) { alert('携帯番号を入力してください。'); return; }
+  const emailVal = gv('email');
+  if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { alert('正しいメールアドレスを入力してください。'); return; }
 
-  const sel = allEvents.filter(e => { const cb = document.getElementById('ev_'+e.no); return cb && cb.checked; });
-  const total = sel.reduce((s, e) => s + e.fee, 0);
-  const addrFull = gv('pref') + gv('city') + gv('addr');
+  const selected = getSelectedEvents();
+  if (selected.length === 0) { alert('出場競技区分を1つ以上選択してください。'); return; }
 
+  // 重複チェック
+  const hasBR = selected.some(e => e.no % 2 === 1);
+  const hasLA = selected.some(e => e.no % 2 === 0);
+  if (hasBR && hasLA) { alert('ボールルームとラテンアメリカンの重複出場はできません。'); return; }
+
+  if (!gv('transferDate'))   { alert('振込日を入力してください。'); return; }
+  if (!gv('transferName'))   { alert('振込人名を入力してください。'); return; }
+  if (!gv('transferAmount')) { alert('振込金額を入力してください。'); return; }
+
+  // 確認テーブル
+  const addrFull = gv('pref') + gv('city') + (gv('addr') ? ' ' + gv('addr') : '');
   const rows = [
-    ['登録番号',     `（${gv('regNo')}）`],
-    ['氏名',         `${gv('nameKanji')}（${gv('nameKana')}）`],
-    ['所属教室',     gv('dojoName') || '（なし）'],
-    ['連絡先氏名',   gv('contactName')],
-    ['住所',         addrFull],
-    ['携帯番号',     gv('mobile')],
-    ['メールアドレス', gv('email')],
-    ['振込日',       gv('transferDate')],
-    ['振込人名',     gv('transferName')],
+    ['氏名',          `${gv('nameKanji')}（${gv('nameKana')}）`],
+    ['性別',          gv('gender')],
+    ['所属教室',      gv('dojo') || '（なし）'],
+    ['連絡先氏名',    gv('contactName')],
+    ['住所',          addrFull],
+    ['携帯番号',      gv('mobile')],
+    ['メールアドレス', emailVal],
+    ['振込日',        gv('transferDate')],
+    ['振込人名',      gv('transferName')],
+    ['振込金額',      `¥${parseInt(gv('transferAmount')||'0').toLocaleString()}`],
   ];
   let html = '';
-  rows.forEach(([k, val]) => { html += `<tr><th>${k}</th><td>${val}</td></tr>`; });
+  rows.forEach(([th, td]) => {
+    html += `<tr><th>${th}</th><td>${td}</td></tr>`;
+  });
   document.getElementById('confirmTable').innerHTML = html;
 
-  let evHtml = '';
-  sel.forEach(e => {
-    evHtml += `<span class="event-tag"><span class="tag-no">【No.${String(e.no).padStart(2,'0')}】</span> ${e.name} ${e.detail}</span>`;
+  // タグ
+  let tagsHtml = '';
+  selected.forEach(e => {
+    tagsHtml += `<span class="event-tag"><span class="tag-no">【No.${String(e.no).padStart(2,'0')}】</span> ${e.name} ${e.detail}</span>`;
   });
-  document.getElementById('confirmEvents').innerHTML = evHtml;
-  document.getElementById('confirmFee').textContent = '¥' + total.toLocaleString();
+  document.getElementById('confirmTags').innerHTML = tagsHtml;
 
+  const total = selected.reduce((s, e) => s + e.fee, 0);
+  document.getElementById('confirmTotal').textContent = '¥' + total.toLocaleString();
+
+  // 画面切替
   document.getElementById('formView').style.display = 'none';
   document.getElementById('confirmView').style.display = 'block';
   document.getElementById('step1').classList.remove('active');
   document.getElementById('step1').classList.add('done');
   document.getElementById('step2').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
+// ── 戻る ──
 function goBack() {
   document.getElementById('confirmView').style.display = 'none';
   document.getElementById('formView').style.display = 'block';
-  document.getElementById('step2').classList.remove('active');
   document.getElementById('step1').classList.remove('done');
   document.getElementById('step1').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('step2').classList.remove('active');
+  window.scrollTo(0, 0);
 }
 
-// ===== submit =====
+// ── 送信 ──
 async function submitForm() {
+  if (isSending) return;
+  isSending = true;
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 送信中...';
 
-  const sel = allEvents.filter(e => { const cb = document.getElementById('ev_'+e.no); return cb && cb.checked; });
-  const total = sel.reduce((s, e) => s + e.fee, 0);
-  const addrFull = gv('pref') + gv('city') + gv('addr');
+  const selected = getSelectedEvents();
+  const total = selected.reduce((s, e) => s + e.fee, 0);
+  const emailVal = gv('email');
+  const addrFull = gv('pref') + gv('city') + (gv('addr') ? ' ' + gv('addr') : '');
 
-  const eventsLine = sel
+  const eventsLine = selected
     .map(e => `【No.${String(e.no).padStart(2,'0')}】${e.name} ${e.detail}：¥${e.fee.toLocaleString()}`)
     .join('\n');
 
   const messageBody =
     `大会開催日：令和8年5月17日（日）\n` +
-    `登録番号：（${gv('regNo')}）\n` +
-    `選手名：${gv('nameKanji')}（${gv('nameKana')}）\n` +
-    `所属教室：${gv('dojoName') || 'なし'}\n` +
+    `選手氏名：${gv('nameKanji')}（${gv('nameKana')}）\n` +
+    `性別：${gv('gender')}\n` +
+    `所属教室：${gv('dojo') || 'なし'}\n` +
     `連絡先：${gv('contactName')}　携帯：${gv('mobile')}\n` +
+    `メールアドレス：${emailVal}\n` +
     `住所：${addrFull}\n` +
-    `メールアドレス：${gv('email')}\n` +
     `\n【出場区分】\n${eventsLine}\n` +
-    `\n合計：¥${total.toLocaleString()}\n` +
+    `\n合計出場料：¥${total.toLocaleString()}\n` +
     `振込日：${gv('transferDate')}\n` +
-    `振込人名：${gv('transferName')}`;
+    `振込人名：${gv('transferName')}\n` +
+    `振込金額：¥${parseInt(gv('transferAmount')||'0').toLocaleString()}`;
 
   const params = {
     to_email:   'jdc.chubu@gmail.com',
-    cc_email:   gv('email'),
-    reply_to:   gv('email'),
+    cc_email:   emailVal,
+    reply_to:   emailVal,
     from_name:  gv('nameKanji'),
-    event_name: '2026 中部ダンスフェスティバル in 名古屋（ソロダンス）',
-    reg_no:     `（${gv('regNo')}）`,
+    event_name: '2026 中部ダンスフェスティバル in 名古屋（アマチュアソロダンス）',
     leader:     `${gv('nameKanji')}（${gv('nameKana')}）`,
-    partner:    '',
+    partner:    gv('gender'),
     phone:      gv('mobile'),
-    email:      gv('email'),
+    email:      emailVal,
     address:    addrFull,
     events:     eventsLine,
     total_fee:  '¥' + total.toLocaleString(),
@@ -597,15 +710,18 @@ async function submitForm() {
     document.getElementById('completeView').style.display = 'block';
     document.getElementById('step2').classList.remove('active');
     document.getElementById('step2').classList.add('done');
-    document.getElementById('step3').classList.add('active');
-    window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('step3').classList.add('active', 'done');
+    window.scrollTo(0, 0);
   } catch(err) {
-    console.error(err);
-    alert('送信に失敗しました。しばらく経ってから再度お試しください。\n' + JSON.stringify(err));
+    alert('送信に失敗しました。時間をおいて再度お試しください。\n' + err.text);
     btn.disabled = false;
     btn.innerHTML = '<i class="fas fa-paper-plane"></i> 申し込む';
+    isSending = false;
   }
 }
+
+// ── 初期化 ──
+buildEvents();
 </script>
 </body>
 </html>
